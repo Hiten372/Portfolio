@@ -19,7 +19,7 @@ const esc = (s) =>
     /[&<>"']/g,
     (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
+      c
       ],
   );
 const oneLine = (s) =>
@@ -57,8 +57,8 @@ module.exports = async function handler(req, res) {
 
   const ip = String(
     req.headers["x-forwarded-for"] ||
-      (req.socket && req.socket.remoteAddress) ||
-      "",
+    (req.socket && req.socket.remoteAddress) ||
+    "",
   )
     .split(",")[0]
     .trim();
