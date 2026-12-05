@@ -1,29 +1,208 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Contact – Hiten Prasad</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@^3/dist/tailwind.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #312e81, #6d28d9);
+      color: #1e293b;
+    }
+
+    .contact-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 28px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .avatar {
+      width: 85px;
+      height: 85px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: white;
+      font-size: 32px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #64748b;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-btn:focus-visible {
+      outline: 3px solid #a78bfa;
+      outline-offset: 4px;
+    }
+
+    .call-btn {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    }
+
+    .email-btn {
+      background: linear-gradient(135deg, #059669, #047857);
+    }
+
+    .qr-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .qr-section p {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+
+    .qr-image {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      padding: 8px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .contact-card {
+        padding: 30px 22px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 
-<body class="bg-[#fcfcfd] dark:bg-darkTheme text-zinc-800 dark:text-zinc-100 font-outfit p-8">
-  <div class="max-w-xl mx-auto bg-white dark:bg-[#1e293b] rounded-xl shadow-lg p-6">
-    <h1 class="text-2xl font-bold text-center mb-4">Connect with Hiten</h1>
-    <p class="text-center mb-6">Scan the QR code below to open this page on any device, then tap the phone or email
-      button.</p>
+<body>
 
-    <div class="flex flex-col gap-4">
-      <a href="tel:+91 9525360928"
-        class="block text-center bg-violet-600 text-white py-3 rounded hover:bg-violet-700 transition">Call:
-        +91 952 536 0928</a>
-      <br> <br>
-      <a href="mailto:connect.hiten@gmail.com"
-        class="block text-center bg-green-600 text-white py-3 rounded hover:bg-green-700 transition">Email:
-        connect.hiten@gmail.com</a>
+  <main class="contact-card">
+
+    <div class="avatar" aria-hidden="true">
+      HP
     </div>
-  </div>
-</body>
 
+    <h1>Hiten Prasad</h1>
+
+    <p class="subtitle">
+      Let's connect! Feel free to reach out for collaborations,
+      opportunities, or just to say hello.
+    </p>
+
+    <div class="contact-links">
+
+      <a href="tel:+919525360928" class="contact-btn call-btn">
+        <span aria-hidden="true">📞</span>
+        Call Me
+      </a>
+
+      <a href="mailto:connect.hiten@gmail.com"
+         class="contact-btn email-btn">
+        <span aria-hidden="true">✉️</span>
+        Send Me an Email
+      </a>
+
+    </div>
+
+   
+
+    <div class="footer">
+      © 2026 Hiten Prasad
+    </div>
+
+  </main>
+
+</body>
 </html>
