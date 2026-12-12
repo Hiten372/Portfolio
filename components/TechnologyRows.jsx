@@ -1,27 +1,10 @@
 ﻿import { useState } from "react";
 
-const rows = [
-  [
-    ["React", "React.js"],
-    ["Javascript", "JavaScript"],
-    ["Tailwindcss", "Tailwind CSS"],
-    ["Html5", "HTML5"],
-    ["Css", "CSS3"],
-    ["vscode", "VS Code"],
-  ],
-  [
-    ["Nodedotjs", "Node.js"],
-    ["Express", "Express"],
-    ["Mongodb", "MongoDB"],
-    ["Git", "Git"],
-    ["Github", "GitHub"],
-    ["Vercel", "Vercel"],
-    ["Claude", "Claude AI"],
-  ],
-];
+import { rows as defaults, iconPath } from "../lib/technologies";
 
-export default function TechnologyRows() {
+export default function TechnologyRows({ rows = defaults }) {
   const [paused, setPaused] = useState(false);
+  if (!rows.some(row => row.length)) return null;
   return (
     <div className="technologies" data-paused={paused}>
       <div className="mb-5 flex items-center justify-between gap-4">
@@ -46,19 +29,15 @@ export default function TechnologyRows() {
           </svg>
         </button>
       </div>
-      {rows.map((row, index) => (
+      {rows.map((row, index) => row.length > 0 && (
         <div className="tech-window" key={index}>
           <div className="tech-track">
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1}>
-                {row.map(([icon, label]) => (
-                  <li key={icon}>
+                {row.map(([icon, label], position) => (
+                  <li key={position}>
                     <img
-                      src={
-                        icon === "vscode"
-                          ? "/images/vscode.png"
-                          : "/images/tech/" + icon + ".svg"
-                      }
+                      src={iconPath(icon)}
                       className={
                         ["Express", "Github", "Vercel"].includes(icon)
                           ? "dark:invert"

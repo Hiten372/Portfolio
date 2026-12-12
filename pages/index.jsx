@@ -15,8 +15,14 @@ import {
   copyToClipboard,
   scrollToTop,
 } from "../components/portfolio";
-export default function Home() {
+export default function Home({ projects, technologies }) {
   useEffect(setupPortfolio, []);
+  useEffect(() => {
+    if (!window.BroadcastChannel) return;
+    const channel = new BroadcastChannel("portfolio-published");
+    channel.onmessage = () => window.location.reload();
+    return () => channel.close();
+  }, []);
   return (
     <>
       <Head>
@@ -526,11 +532,11 @@ export default function Home() {
           </div>
         </section>
 
-        <About />
+        <About technologies={technologies} />
 
         <Services />
 
-        <Projects />
+        <Projects projects={projects} />
 
         <Process />
 
@@ -681,7 +687,7 @@ export default function Home() {
     </>
   );
 }
-function About() {
+function About({ technologies }) {
   return (
     <section id="about" className="w-full px-5 sm:px-[5%] py-20 scroll-mt-16">
       <div className="text-center max-w-2xl mx-auto mb-16">
@@ -813,7 +819,7 @@ function About() {
             </p>
           </div>
         </div>
-        <TechnologyRows />
+        <TechnologyRows rows={technologies} />
       </div>
     </section>
   );
@@ -841,7 +847,7 @@ function Services() {
     </section>
   );
 }
-function Projects() {
+function Projects({ projects }) {
   return (
     <section id="work" className="w-full px-4 sm:px-[5%] py-20 scroll-mt-16">
       <div className="text-center max-w-2xl mx-auto mb-12">
@@ -858,7 +864,7 @@ function Projects() {
         <div className="w-12 h-1 bg-gradient-to-r from-violet-600 to-amber-500 rounded-full mx-auto mt-4"></div>
       </div>
 
-      <ProjectCards />
+      <ProjectCards projects={projects} />
     </section>
   );
 }
@@ -1232,4 +1238,17 @@ function Contact() {
       </div>
     </section>
   );
+}
+
+export async function getServerSideProps({ res }) {
+  res.setHeader("Cache-Control", "private, no-store");
+  const { readProjects } = await import("../lib/database");
+  try {
+    const { projects, technologies } = await readProjects();
+    return { props: { projects, technologies } };
+  } catch (error) {
+    console.error("Portfolio database read failed", error.name, error.code);
+    const { projects } = await import("../lib/projects");
+    return { props: { projects } };
+  }
 }
