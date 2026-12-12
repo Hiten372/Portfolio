@@ -1,5 +1,4 @@
-// SMTP contact handler. Works as a Vercel serverless function (/api/contact)
-// and is also mounted by server.js for local use / Render / VPS hosting.
+export const config = { api: { bodyParser: { sizeLimit: "20kb" } } };
 const nodemailer = require("nodemailer");
 
 // ---- tiny in-memory rate limit (5 requests / 10 min per IP) ----
@@ -19,7 +18,7 @@ const esc = (s) =>
     /[&<>"']/g,
     (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-      c
+        c
       ],
   );
 const oneLine = (s) =>
@@ -41,7 +40,7 @@ function getTransporter() {
   return transporter;
 }
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res
@@ -57,18 +56,16 @@ module.exports = async function handler(req, res) {
 
   const ip = String(
     req.headers["x-forwarded-for"] ||
-    (req.socket && req.socket.remoteAddress) ||
-    "",
+      (req.socket && req.socket.remoteAddress) ||
+      "",
   )
     .split(",")[0]
     .trim();
   if (isLimited(ip)) {
-    return res
-      .status(429)
-      .json({
-        success: false,
-        message: "Too many messages. Please try again later.",
-      });
+    return res.status(429).json({
+      success: false,
+      message: "Too many messages. Please try again later.",
+    });
   }
 
   const name = oneLine(body.name || "");
@@ -77,12 +74,10 @@ module.exports = async function handler(req, res) {
   const message = String(body.message || "").trim();
 
   if (!name || !email || !message) {
-    return res
-      .status(400)
-      .json({
-        success: false,
-        message: "Name, email and message are required.",
-      });
+    return res.status(400).json({
+      success: false,
+      message: "Name, email and message are required.",
+    });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
     return res
@@ -212,11 +207,9 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ success: true, message: "Message sent." });
   } catch (err) {
     console.error("SMTP send failed:", err.message);
-    return res
-      .status(500)
-      .json({
-        success: false,
-        message: "Could not send the message. Please try again.",
-      });
+    return res.status(500).json({
+      success: false,
+      message: "Could not send the message. Please try again.",
+    });
   }
-};
+}

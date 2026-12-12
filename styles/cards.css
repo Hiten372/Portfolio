@@ -1,0 +1,306 @@
+/* Card surfaces and accent colors shared by the portfolio sections. */
+.spotlight-card,
+.stats,
+.contact-card {
+  --surface: #fff;
+  --edge: #e6e5ef;
+  --tint: #7c52f5;
+  --shadow: 0 14px 36px -20px #24205429, 0 2px 5px #24205405;
+  --accent: color-mix(in srgb, var(--tint) 78%, #160934);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 1.65rem;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.dark :is(.spotlight-card, .stats, .contact-card) {
+  --surface: #15151e;
+  --edge: #2d2c39;
+  --shadow: 0 14px 34px -18px #0009, inset 0 1px 0 #ffffff08;
+  --accent: color-mix(in srgb, var(--tint) 55%, white);
+}
+.spotlight-card[data-accent="pink"] {
+  --tint: #dc3fab;
+}
+.spotlight-card[data-accent="blue"] {
+  --tint: #2975ef;
+}
+.spotlight-card[data-accent="teal"] {
+  --tint: #009b88;
+}
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mouse-x) var(--mouse-y),
+    var(--tint),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.spotlight-card:focus-within {
+  border-color: var(--accent);
+}
+.spotlight-card :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.card-title {
+  @apply text-[1.35rem] leading-tight font-semibold tracking-[-.035em] text-zinc-950 dark:text-zinc-50;
+}
+.card-description {
+  @apply mt-2.5 text-[.94rem] leading-relaxed text-zinc-600 dark:text-zinc-400;
+}
+.project-card .tool-list {
+  margin-top: auto;
+}
+.tool-list li {
+  @apply rounded-lg bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:bg-white/[.065] dark:text-zinc-300;
+}
+
+/* Services */
+.service-card,
+.detail-card,
+.process-card,
+.message-card,
+.qr-card,
+.contact-card {
+  background-image: radial-gradient(
+    ellipse 92% 15rem at 0 0,
+    color-mix(in srgb, var(--tint) 10%, transparent),
+    transparent
+  );
+}
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9rem;
+  z-index: -1;
+  background-image: radial-gradient(var(--tint) 0.9px, transparent 1px);
+  background-size: 12px 12px;
+  opacity: 0.32;
+  mask-image: radial-gradient(ellipse 80% 110% at 100% 0, black, transparent);
+}
+.service-art {
+  --shade: color-mix(in srgb, var(--tint) 54%, #0a0030);
+  --glint: color-mix(in srgb, var(--tint) 36%, white);
+  color: var(--tint);
+  width: 5.5rem;
+  margin: 0 0 1.25rem -0.35rem;
+  filter: drop-shadow(
+    0 8px 9px color-mix(in srgb, var(--tint) 25%, transparent)
+  );
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.service-card .tool-list {
+  padding-top: 1rem;
+  border-top: 1px solid var(--edge);
+}
+
+/* Projects */
+.project-card {
+  border-radius: 1.25rem;
+}
+.project-preview {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  margin: 0.5rem 0.5rem 0;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: var(--edge);
+}
+.project-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.browser-preview {
+  background:
+    radial-gradient(circle at 80% 0, #ffffff80, transparent 48%),
+    linear-gradient(
+      130deg,
+      color-mix(in srgb, var(--tint) 40%, white),
+      var(--tint)
+    );
+}
+.browser-preview img {
+  width: 85%;
+  height: auto;
+  margin: 7% auto 0;
+  border-radius: 0.65rem 0.65rem 0 0;
+  box-shadow:
+    0 0 0 4px #fff4,
+    0 14px 32px #100b433d;
+}
+.project-label {
+  @apply mb-1.5 flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase;
+  color: var(--accent);
+}
+.project-label::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+.project-card .card-title {
+  @apply text-lg leading-tight xl:text-xl;
+}
+.project-card .card-description {
+  @apply mt-2 text-sm leading-relaxed;
+}
+.project-card .tool-list li {
+  @apply px-2 py-0.5 lg:max-xl:px-1.5 lg:max-xl:text-[11px];
+}
+.project-links {
+  border-top: 1px solid var(--edge);
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+}
+.project-links a {
+  @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-semibold transition-colors lg:max-xl:gap-1 lg:max-xl:px-2 xl:px-3.5 xl:text-sm;
+}
+.project-links a:first-child {
+  @apply bg-zinc-900 text-white hover:bg-violet-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-violet-200;
+}
+.project-links a:last-child {
+  @apply border border-zinc-200 text-zinc-700 hover:bg-zinc-100 dark:border-white/15 dark:text-zinc-200 dark:hover:bg-white/10;
+}
+
+/* Summary, workflow and contact */
+.stats {
+  @apply py-7;
+}
+.stats > div + div {
+  border-left: 1px solid var(--edge);
+}
+.stats > div > span:last-child {
+  @apply text-sm text-zinc-600 dark:text-zinc-400;
+}
+.step-index {
+  @apply mb-6 flex items-center gap-4 font-mono text-3xl font-semibold tracking-tight;
+  color: var(--accent);
+}
+.step-index::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, currentColor, transparent);
+  opacity: 0.5;
+}
+.detail-card,
+.contact-detail {
+  border-radius: 1.25rem;
+}
+.contact-detail :is(span, p).text-xs {
+  font-size: 0.825rem;
+}
+.contact-page .contact-card {
+  box-shadow: 0 25px 90px #10053075;
+}
+@media (max-width: 639px) {
+  .stats > div:nth-child(odd) {
+    border: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover {
+    border-color: color-mix(in srgb, var(--tint) 45%, var(--edge));
+  }
+  .spotlight-card:hover::before {
+    opacity: 0.09;
+  }
+  :is(.service-card, .project-card, .process-card, .detail-card):hover {
+    box-shadow:
+      var(--shadow),
+      0 16px 36px -22px color-mix(in srgb, var(--tint) 45%, transparent);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.service-card, .project-card, .process-card, .detail-card):hover {
+    transform: translateY(-5px);
+  }
+  .service-card:hover .service-art {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+  .project-card:hover .project-preview img {
+    transform: scale(1.04);
+  }
+}
+.tech-window {
+  overflow: hidden;
+  padding-block: 9px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+}
+.tech-track,
+.tech-track ul {
+  display: flex;
+  width: max-content;
+}
+.tech-track {
+  animation: logos 32s linear infinite;
+}
+.tech-window:last-child .tech-track {
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+.technologies[data-paused="true"] .tech-track {
+  animation-play-state: paused;
+}
+.tech-track li {
+  @apply flex items-center justify-center gap-3 rounded-2xl border border-zinc-200/80 bg-white text-base font-semibold tracking-tight shadow-sm dark:border-white/10 dark:bg-[#15151e];
+  width: clamp(10rem, 17vw, 12rem);
+  height: clamp(4.4rem, 7vw, 5.5rem);
+  margin-inline: 8px;
+}
+.tech-track img {
+  width: clamp(2rem, 4vw, 2.75rem);
+  height: auto;
+}
+@keyframes logos {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-window {
+    mask-image: none;
+  }
+  .tech-track,
+  .tech-track ul {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+  }
+  .tech-track ul[aria-hidden="true"] {
+    display: none;
+  }
+  .tech-track li {
+    width: calc(50% - 16px);
+    max-width: 11rem;
+    font-size: 14px;
+    gap: 6px;
+  }
+}

@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(120, 119, 198, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 119, 198, 0.05) 1px, transparent 1px);
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+@font-face {
+  font-family: Outfit;
+  src: url(/fonts/outfit.woff2);
+  font-display: swap;
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url(/fonts/jetbrains-mono.woff2);
+  font-display: swap;
+  font-weight: 100 800;
+}
+@font-face {
+  font-family: Ovo;
+  src: url(/fonts/ovo.woff2);
+  font-display: swap;
+}
+header nav a img,
+footer img,
+#sideMenu img {
+  max-height: 52px;
+  object-fit: contain;
+  scale: 1.5;
+}
+header nav {
+  max-width: 1650px;
+  margin: auto;
+}
+.sculpture {
+  perspective: 900px;
+  background: radial-gradient(closest-side, #806aff4d, transparent);
+  pointer-events: auto;
+}
+.model {
+  transform: rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg));
+  transition: transform 0.45s ease-out;
+  filter: drop-shadow(0 24px 22px #3926ad26);
+}
+.orbit {
+  inset: 23% -4%;
+  rotate: -34deg;
+}
+.sculpture i {
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 22%,
+    white,
+    #aaa7ff 12%,
+    #6251ed 36%,
+    #271387 65%,
+    #a0a5ff 78%,
+    #3425c1
+  );
+  animation: float 6s ease-in-out infinite alternate;
+}
+.sculpture i:nth-of-type(2) {
+  top: 78%;
+  left: 86%;
+  width: 12%;
+  animation-delay: -3s;
+}
+.sculpture i:last-child {
+  top: 85%;
+  left: 12%;
+  width: 5%;
+}
+h2 {
+  letter-spacing: -0.045em;
+}
+.intro,
+.contact-card {
+  animation: rise 0.65s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@supports (animation-timeline: view()) {
+  .spotlight-card {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+.contact-page {
+  @apply flex min-h-screen items-center justify-center p-6 bg-gradient-to-br from-indigo-950 via-violet-900 to-slate-950;
+}
+.contact-card {
+  @apply w-full max-w-md p-6 text-center text-zinc-900 sm:p-10 dark:text-white;
+}
+.contact-card .avatar {
+  @apply mx-auto mb-6 grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-br from-violet-600 to-indigo-600 text-3xl font-bold text-white shadow-lg;
+}
+.contact-card h1 {
+  @apply text-3xl font-bold tracking-tight;
+}
+.subtitle {
+  @apply mt-2 text-slate-600 dark:text-zinc-300;
+}
+.contact-links {
+  @apply my-7 grid gap-3;
+}
+.contact-btn {
+  @apply flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 p-4 font-semibold text-white transition hover:-translate-y-1 hover:bg-indigo-700;
+}
+.email-btn {
+  @apply bg-emerald-700 hover:bg-emerald-800;
+}
+.contact-card .footer {
+  @apply text-sm text-slate-500;
+}
+@media (max-width: 1023px) {
+  .sculpture {
+    max-width: min(360px, 81vw);
+  }
+}
+@media (max-width: 400px) {
+  #top h1 {
+    font-size: 3.3rem;
+  }
+  #top .intro > div:first-child {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
